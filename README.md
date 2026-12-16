@@ -1,79 +1,49 @@
-# aureum_back
+# Aureum · Backend
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+API REST para la gestión de una barbería: barberos, servicios, disponibilidad y reserva de citas. Proyecto académico colaborativo, publicado como parte del portafolio de DavidJmSanz.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+## Tecnologías
 
-## Running the application in dev mode
+Java 25, Quarkus 3.34, Jakarta REST, Hibernate ORM con Panache, PostgreSQL, Bean Validation y Maven. Incluye un Dockerfile para empaquetar la aplicación.
 
-You can run your application in dev mode that enables live coding using:
+## Funcionalidades
 
-```shell script
-./mvnw quarkus:dev
+- Registro y consulta de barberos y servicios.
+- Consulta de días laborales y horarios disponibles.
+- Solicitud de citas y validación de disponibilidad.
+- Respuestas de error para las validaciones del dominio.
+
+## Ejecutar en Windows
+
+Requisitos: JDK 25 y una base de datos PostgreSQL propia. Desde PowerShell, configura las variables en la misma sesión donde iniciarás la aplicación:
+
+```powershell
+$env:DB_URL = 'jdbc:postgresql://localhost:5432/aureum'
+$env:DB_USERNAME = 'tu_usuario'
+$env:DB_PASSWORD = 'tu_contrasena'
+$env:CORS_ORIGINS = 'http://localhost:4200'
+.\mvnw.cmd quarkus:dev
 ```
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+El puerto predeterminado es `8899`; puede cambiarse mediante `PORT`. La configuración HTTP utiliza el prefijo `api`; algunos recursos también declaran su propio prefijo `/api`.
 
-## Packaging and running the application
+En Linux/macOS configura las mismas variables con `export` y ejecuta `./mvnw quarkus:dev`.
 
-The application can be packaged using:
+## Empaquetar
 
-```shell script
-./mvnw package
+```powershell
+.\mvnw.cmd package
+java -jar target/quarkus-app/quarkus-run.jar
 ```
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+Con Docker: `docker build -t aureum-back .`. Al ejecutar el contenedor, proporciona `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` y `CORS_ORIGINS`.
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+## Repositorio relacionado
 
-If you want to build an _über-jar_, execute the following command:
+[Frontend Angular](https://github.com/DavidJmSanz/Aureum_Front).
 
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
+## Historial y alcance
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+El proyecto procede del trabajo colaborativo en [TheCrixS/Aureum_Back](https://github.com/TheCrixS/Aureum_Back). Se conservan autores y ramas, incluidas las versiones locales. `main` presenta la versión de `develop` con documentación para el portafolio; `archivo/main-original` conserva el contenido de la antigua rama principal.
 
-## Creating a native executable
-
-You can create a native executable using:
-
-```shell script
-./mvnw package -Dnative
-```
-
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/aureum_back-1.0.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- REST ([guide](https://quarkus.io/guides/rest)): A Jakarta REST implementation utilizing build time processing and Vert.x. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it.
-- REST Jackson ([guide](https://quarkus.io/guides/rest#json-serialisation)): Jackson serialization support for Quarkus REST. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplify your persistence code for Hibernate ORM via the active record or the repository pattern
-- JDBC Driver - PostgreSQL ([guide](https://quarkus.io/guides/datasource)): Connect to the PostgreSQL database via JDBC
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
-
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+El historial de esta copia se ha saneado para excluir bases de datos locales y credenciales. Los identificadores de los commits pueden diferir del repositorio de origen. `import.sql` contiene datos de ejemplo; no se incluye una copia de la base de datos ni registros locales. Esta publicación conserva el estado del proyecto; no certifica una revisión funcional completa ni su preparación para producción.

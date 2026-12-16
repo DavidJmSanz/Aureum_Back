@@ -45,3 +45,12 @@ logs/
 /.quarkus/cli/plugins/
 # TLS Certificates
 .certs/
+
+# Private configuration and local databases
+.env.*
+!.env.example
+*.mv.db
+*.trace.db
+*.sqlite*
+*.pem
+*.key
